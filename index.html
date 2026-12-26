@@ -25,7 +25,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 </style>
 </head>
 <body>
-<header><h1>Inscrição para a Crisma</h1><div>Paróquia São Vicente de Paulo<br>Catequese para jovens e adultos<br>Encontros aos domingos, das 8h30 às 10h00</div></header>
+<header><h1>Inscrição para a Crisma</h1><div>Paróquia São Vicente de Paulo<br>Catequese para Jovens<br><strong style="display:inline-block;margin-top:.75rem;padding:.5rem .9rem;background:#fff;color:#9e1b24;border-radius:8px;font-size:1.4rem;line-height:1.3">Encontros aos domingos<br>das 8h30 às 10h00</strong></div></header>
 <main>
 <div id="porta">
 <label>Senha de acesso (peça à coordenação)<input id="senha" inputmode="numeric" maxlength="4" autocomplete="off"></label>
@@ -182,6 +182,7 @@ const limpar=(n,fn)=>f.elements[n].addEventListener("input",e=>{const v=fn(e.tar
 limpar("CEP",v=>v.replace(/\D/g,"").slice(0,8));
 limpar("UF",v=>v.replace(/[^a-z]/gi,"").toUpperCase().slice(0,2));
 limpar("Cidade de nascimento",v=>v.charAt(0).toUpperCase()+v.slice(1));
+limpar("Bairro",v=>v.charAt(0).toUpperCase()+v.slice(1));
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
