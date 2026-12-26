@@ -38,13 +38,13 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Sexo<select name="Sexo" required><option value="">Escolha</option><option>Masculino</option><option>Feminino</option></select></label>
 <label>Estado civil<select name="Estado civil" required><option value="">Escolha</option><option>Solteiro(a)</option><option>Casado(a) só no civil</option><option>Casado(a) no civil e religioso</option><option>União estável</option><option>Separado(a) ou divorciado(a)</option><option>Viúvo(a)</option></select></label>
 <label>Data de nascimento (somente nascidos até 28/02/2013)<input type="date" name="Nascimento" id="nasc" required></label>
-<label>Naturalidade<input type="text" name="Naturalidade" ></label>
-<label>UF<input type="text" name="UF" maxlength="2"></label>
+<label>Cidade<input type="text" name="Cidade de nascimento" autocapitalize="words"></label>
+<label>UF<input type="text" name="UF" maxlength="2" pattern="[A-Z]{2}" title="Duas letras, como CE" autocapitalize="characters"></label>
 <label>E-mail (obrigatório a partir de 18 anos)<input type="email" name="E-mail" ></label>
 <label>Telefone/WhatsApp (número de telefone do jovem, não dos pais)<input type="tel" name="Telefone" required></label>
 <label>Endereço<input type="text" name="Endereço" required></label>
 <label>Condomínio, bloco e apto<input type="text" name="Complemento" ></label>
-<label>CEP<input type="text" name="CEP" ></label>
+<label>CEP (somente números)<input type="text" name="CEP" inputmode="numeric" pattern="[0-9]{8}" title="8 números"></label>
 <label>Bairro<input type="text" name="Bairro" required></label>
 <label>Cidade/UF<input type="text" name="Cidade" value="Caucaia / CE"></label>
 <h2>Pai</h2>
@@ -178,6 +178,10 @@ const entrar=()=>{
 };
 $("entrar").onclick=entrar;
 $("senha").onkeydown=e=>{if(e.key==="Enter")entrar()};
+const limpar=(n,fn)=>f.elements[n].addEventListener("input",e=>{const v=fn(e.target.value);if(v!==e.target.value)e.target.value=v});
+limpar("CEP",v=>v.replace(/\D/g,"").slice(0,8));
+limpar("UF",v=>v.replace(/[^a-z]/gi,"").toUpperCase().slice(0,2));
+limpar("Cidade de nascimento",v=>v.charAt(0).toUpperCase()+v.slice(1));
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
@@ -226,7 +230,7 @@ const gerarPDF=()=>{
   linha([["Nome",v("Nome")]]);
   marcas("Sexo:",["masculino=Masculino","feminino=Feminino"],v("Sexo"));
   linha([["Estado Civil",v("Estado civil")]]);
-  linha([["Data de nascimento",v("Nascimento"),1.1],["Naturalidade",v("Naturalidade"),1.3],["UF",v("UF"),.4]]);
+  linha([["Data de nascimento",v("Nascimento"),1.1],["Cidade",v("Cidade de nascimento"),1.3],["UF",v("UF"),.4]]);
   linha([["E-mail Pessoal",v("E-mail")]]);
   linha([["Endereço",v("Endereço")]]);
   linha([["Condomínio/Bloco/Apto",v("Complemento")]]);
