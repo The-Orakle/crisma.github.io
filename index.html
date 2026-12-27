@@ -95,6 +95,9 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Data do batismo<input type="date" name="Data do batismo" ></label>
 <label>Paróquia do Batismo<input type="text" name="Local do batismo" ></label>
 <label>Fez a Primeira Eucaristia?<select name="Primeira Eucaristia" required><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
+<h2>Taxa de inscrição – R$ 20,00</h2>
+<label>Forma de pagamento<select name="Pagamento" required><option value="">Escolha</option><option>Dinheiro</option><option>PIX</option></select></label>
+<div id="pix" role="status" hidden><p>Chave PIX: <strong style="user-select:all;font-size:1.2rem">semliq@gmail.com</strong></p><button type="button" id="copiarPix">Copiar chave PIX</button><p><b>Depois de pagar, envie o comprovante do PIX junto com a sua ficha na conversa da coordenação.</b></p></div>
 <label>Observações (opcional)<textarea name="Observações" rows="3"></textarea></label>
 <label><input type="checkbox" required>Autorizo o uso destes dados pela paróquia somente para a catequese. Se eu for menor, meu responsável está de acordo.</label>
 <p>Assine com o dedo no quadro abaixo</p>
@@ -109,6 +112,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <img id="assImg" alt="Sua assinatura" style="max-width:100%;background:#fff;border-radius:6px">
 <textarea id="txt" rows="12" readonly></textarea>
 <p>Para enviar, toque em ‘Baixar PDF’, depois em ‘Abrir conversa da coordenação’ para anexar o arquivo na conversa.</p>
+<p id="lembrete" hidden><b>Anexe também o comprovante do PIX.</b></p>
 <button type="button" id="baixar">Baixar PDF</button>
 <a class="btn" id="zap" target="_blank" rel="noopener">Abrir conversa da coordenação para anexar</a>
 <button type="button" id="back">Corrigir dados</button>
@@ -190,6 +194,19 @@ limpar("Bairro",v=>v.charAt(0).toUpperCase()+v.slice(1));
 limpar("Grau de parentesco",v=>v.charAt(0).toUpperCase()+v.slice(1));
 limpar("CPF",v=>v.replace(/\D/g,"").slice(0,11));
 ["CPF do pai","CPF da mãe","CPF do padrinho ou madrinha"].forEach(n=>limpar(n,v=>v.replace(/\D/g,"").slice(0,11)));
+f.elements["Pagamento"].addEventListener("change",e=>{$("pix").hidden=$("lembrete").hidden=e.target.value!=="PIX"});
+$("copiarPix").onclick=async e=>{
+  const botao=e.currentTarget, chave="semliq@gmail.com";
+  const antigo=()=>{
+    const t=document.createElement("textarea");t.value=chave;t.readOnly=true;t.style.position="fixed";t.style.opacity="0";
+    document.body.appendChild(t);t.focus();t.setSelectionRange(0,chave.length);
+    let ok=false;try{ok=document.execCommand("copy")}catch{}
+    t.remove();return ok;
+  };
+  let ok=antigo();
+  if(!ok){try{await navigator.clipboard.writeText(chave);ok=true}catch{}}
+  botao.textContent=ok?"Chave copiada ✓":"Não foi possível copiar. Segure sobre a chave para copiar";
+};
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
@@ -277,6 +294,7 @@ const gerarPDF=()=>{
   linha([["Paróquia do Batismo",v("Local do batismo")]]);
   marcas("Fez 1ª Eucaristia:",["sim=Sim","não=Não"],v("Primeira Eucaristia"));
   marcas("",["Não recebeu nenhum sacramento=Não recebeu nenhum"],v("Sacramentos"));
+  y+=2;marcas("Taxa de inscrição – R$ 20,00:",["Dinheiro","PIX"],v("Pagamento"));
   if(v("Observações")){y+=3;sub("Observações:");neg(0);d.splitTextToSize(v("Observações"),180).forEach(p=>{if(y>255){d.addPage();topo()}txt(p,14,y);y+=4.5})}
   if(y>230){d.addPage();topo()}
   y+=8;d.addImage($("assImg").src,"PNG",60,y,90,33);y+=40;
