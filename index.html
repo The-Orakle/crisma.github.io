@@ -38,35 +38,39 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Sexo<select name="Sexo" required><option value="">Escolha</option><option>Masculino</option><option>Feminino</option></select></label>
 <label>Estado civil<select name="Estado civil" required><option value="">Escolha</option><option>Solteiro(a)</option><option>Casado(a) só no civil</option><option>Casado(a) no civil e religioso</option><option>União estável</option><option>Separado(a) ou divorciado(a)</option><option>Viúvo(a)</option></select></label>
 <label>Data de nascimento (somente nascidos até 28/02/2013)<input type="date" name="Nascimento" id="nasc" required></label>
+<label>CPF (somente números)<input type="text" name="CPF" inputmode="numeric" pattern="[0-9]{11}" title="11 números" required></label>
 <label>Cidade<input type="text" name="Cidade de nascimento" autocapitalize="words"></label>
 <label>UF<input type="text" name="UF" maxlength="2" pattern="[A-Z]{2}" title="Duas letras, como CE" autocapitalize="characters"></label>
 <label>E-mail (obrigatório a partir de 18 anos)<input type="email" name="E-mail" ></label>
-<label>Telefone/WhatsApp (número de telefone do jovem, não dos pais)<input type="tel" name="Telefone" required></label>
+<label>WhatsApp (número de telefone do jovem, não dos pais)<input type="tel" name="Telefone" required></label>
 <label>Endereço<input type="text" name="Endereço" required></label>
 <label>Condomínio, bloco e apto<input type="text" name="Complemento" ></label>
 <label>CEP (somente números)<input type="text" name="CEP" inputmode="numeric" pattern="[0-9]{8}" title="8 números"></label>
 <label>Bairro<input type="text" name="Bairro" required></label>
 <label>Cidade/UF<input type="text" name="Cidade" value="Caucaia / CE"></label>
-<h2>Pai</h2>
-<p>Menores de 18 anos: informe pelo menos um e-mail, do pai, da mãe ou do responsável.</p>
-<label>Nome do pai<input type="text" name="Pai" ></label>
-<label><input type="checkbox" name="Pai" value="Não consta" id="semPai">Não consta</label>
-<label>Telefone/WhatsApp do pai<input type="tel" name="Telefone do pai" ></label>
-<label>E-mail do pai<input type="email" name="E-mail do pai" ></label>
-<h2>Mãe</h2>
-<label>Nome da mãe<input type="text" name="Mãe" ></label>
-<label>Telefone/WhatsApp da mãe<input type="tel" name="Telefone da mãe" ></label>
-<label>E-mail da mãe<input type="email" name="E-mail da mãe" ></label>
-<label>Situação civil dos pais<select name="Situação dos pais" ><option value="">Escolha</option><option>Solteiros</option><option>Casados só no civil</option><option>Casados no civil e religioso</option><option>União estável</option><option>Viúvo(a)</option></select></label>
+<p>(Menores de 18 anos: informe pelo menos um e-mail, do pai, da mãe ou do responsável.)</p>
 <label><input type="checkbox" id="outroResp">O responsável não é o pai nem a mãe</label>
 <div id="resp" hidden>
 <h2>Responsável</h2>
 <label>Nome do responsável<input type="text" name="Responsável" data-req></label>
+<label>Grau de parentesco<input type="text" name="Grau de parentesco" data-req autocapitalize="sentences"></label>
 <label>CPF do responsável<input type="text" name="CPF do responsável" data-req inputmode="numeric"></label>
 <label>Data de nascimento do responsável<input type="date" name="Nascimento do responsável" data-req></label>
-<label>Telefone/WhatsApp do responsável<input type="tel" name="Telefone do responsável" data-req></label>
+<label>WhatsApp do responsável<input type="tel" name="Telefone do responsável" data-req></label>
 <label>E-mail do responsável<input type="email" name="E-mail do responsável" ></label>
 </div>
+<h2>Pai</h2>
+<label>Nome do pai<input type="text" name="Pai" ></label>
+<label><input type="checkbox" name="Pai" value="Não consta" id="semPai">Não consta</label>
+<label>WhatsApp do pai<input type="tel" name="Telefone do pai" ></label>
+<label>CPF do pai (somente números)<input type="text" name="CPF do pai" inputmode="numeric" pattern="[0-9]{11}" title="11 números"></label>
+<label>E-mail do pai<input type="email" name="E-mail do pai" ></label>
+<h2>Mãe</h2>
+<label>Nome da mãe<input type="text" name="Mãe" ></label>
+<label>WhatsApp da mãe<input type="tel" name="Telefone da mãe" ></label>
+<label>CPF da mãe (somente números)<input type="text" name="CPF da mãe" inputmode="numeric" pattern="[0-9]{11}" title="11 números"></label>
+<label>E-mail da mãe<input type="email" name="E-mail da mãe" ></label>
+<label>Situação civil dos pais<select name="Situação dos pais" ><option value="">Escolha</option><option>Solteiros</option><option>Casados só no civil</option><option>Casados no civil e religioso</option><option>União estável</option><option>Viúvo(a)</option></select></label>
 <h2>Escolaridade e Igreja (dados do jovem)</h2>
 <label>Escolaridade<select name="Escolaridade" required><option value="">Escolha</option><option>Fundamental incompleto</option><option>Fundamental completo</option><option>Médio incompleto</option><option>Médio completo</option><option>Superior em andamento</option></select></label>
 <label>Comunidade a que está vinculado(a)<select name="Comunidade"><option value="">Escolha</option><option>Matriz São Vicente de Paulo</option><option>São Luís Orione</option><option>São Francisco de Assis</option><option>Imaculada Conceição</option></select></label>
@@ -78,7 +82,8 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Data de nascimento do padrinho ou madrinha (mínimo de 16 anos)<input type="date" name="Nascimento do padrinho ou madrinha" id="nascPad"></label>
 <label>Tem o sacramento da Crisma?<select name="Crisma do padrinho ou madrinha"><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
 <p id="avisoCrisma" role="alert" hidden><b>O padrinho ou a madrinha deve ser crismado(a). Escolha outra pessoa para continuar a inscrição.</b></p>
-<label>Telefone/WhatsApp<input type="tel" name="Telefone do padrinho ou madrinha" ></label>
+<label>WhatsApp<input type="tel" name="Telefone do padrinho ou madrinha" ></label>
+<label>CPF do padrinho ou madrinha (somente números)<input type="text" name="CPF do padrinho ou madrinha" inputmode="numeric" pattern="[0-9]{11}" title="11 números"></label>
 <label>E-mail<input type="email" name="E-mail do padrinho ou madrinha" ></label>
 <label>Situação civil<select name="Situação do padrinho ou madrinha" ><option value="">Escolha</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Viúvo(a)</option></select></label>
 <h2>Informações sobre os sacramentos do(a) jovem</h2>
@@ -88,7 +93,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Folha<input type="text" name="Folha" ></label>
 <label>Número<input type="text" name="Número" ></label>
 <label>Data do batismo<input type="date" name="Data do batismo" ></label>
-<label>Diocese e paróquia do batismo<input type="text" name="Local do batismo" ></label>
+<label>Paróquia do Batismo<input type="text" name="Local do batismo" ></label>
 <label>Fez a Primeira Eucaristia?<select name="Primeira Eucaristia" required><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
 <label>Observações (opcional)<textarea name="Observações" rows="3"></textarea></label>
 <label><input type="checkbox" required>Autorizo o uso destes dados pela paróquia somente para a catequese. Se eu for menor, meu responsável está de acordo.</label>
@@ -103,8 +108,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <p>Confira os dados e envie para a coordenação. A inscrição só vale depois do envio.</p>
 <img id="assImg" alt="Sua assinatura" style="max-width:100%;background:#fff;border-radius:6px">
 <textarea id="txt" rows="12" readonly></textarea>
-<button type="button" id="enviar">Gerar e enviar PDF</button>
-<p id="status" role="status">Na tela de compartilhamento, escolha o WhatsApp e o contato da coordenação: +55 85 99601-7105.</p>
+<p>Para enviar, toque em ‘Baixar PDF’, depois em ‘Abrir conversa da coordenação’ para anexar o arquivo na conversa.</p>
 <button type="button" id="baixar">Baixar PDF</button>
 <a class="btn" id="zap" target="_blank" rel="noopener">Abrir conversa da coordenação para anexar</a>
 <button type="button" id="back">Corrigir dados</button>
@@ -125,7 +129,7 @@ $("nasc").oninput=e=>{
   f.elements["E-mail"].required=!!e.target.value&&!menor;
 };
 $("semPai").onchange=e=>{
-  ["Pai","Telefone do pai","E-mail do pai"].forEach(n=>{
+  ["Pai","Telefone do pai","CPF do pai","E-mail do pai"].forEach(n=>{
     const i=f.querySelector('input:not([type=checkbox])[name="'+n+'"]');
     i.disabled=e.target.checked;
     if(e.target.checked)i.value="";
@@ -183,11 +187,14 @@ limpar("CEP",v=>v.replace(/\D/g,"").slice(0,8));
 limpar("UF",v=>v.replace(/[^a-z]/gi,"").toUpperCase().slice(0,2));
 limpar("Cidade de nascimento",v=>v.charAt(0).toUpperCase()+v.slice(1));
 limpar("Bairro",v=>v.charAt(0).toUpperCase()+v.slice(1));
+limpar("Grau de parentesco",v=>v.charAt(0).toUpperCase()+v.slice(1));
+limpar("CPF",v=>v.replace(/\D/g,"").slice(0,11));
+["CPF do pai","CPF da mãe","CPF do padrinho ou madrinha"].forEach(n=>limpar(n,v=>v.replace(/\D/g,"").slice(0,11)));
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
   $("assImg").src=tela.toDataURL("image/png");
-  const linhas=[...new FormData(f)].filter(([,v])=>v).map(([k,v])=>k+": "+(/^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v));
+  const linhas=[...new FormData(f)].filter(([,v])=>v).map(([k,v])=>k.replace(/^Telefone/,"WhatsApp")+": "+(/^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v));
   $("txt").value="Inscrição para a Crisma\nParóquia São Vicente de Paulo\n\n"+linhas.join("\n")+"\nConsentimento: autorizado";
   $("zap").href="https://wa.me/"+NUMERO+"?text="+encodeURIComponent("Segue em anexo a minha ficha de inscrição para a Crisma: "+f.elements["Nome"].value);
   f.hidden=true;$("out").hidden=false;scrollTo(0,0);
@@ -232,18 +239,20 @@ const gerarPDF=()=>{
   marcas("Sexo:",["masculino=Masculino","feminino=Feminino"],v("Sexo"));
   linha([["Estado Civil",v("Estado civil")]]);
   linha([["Data de nascimento",v("Nascimento"),1.1],["Cidade",v("Cidade de nascimento"),1.3],["UF",v("UF"),.4]]);
+  linha([["CPF",v("CPF")]]);
   linha([["E-mail Pessoal",v("E-mail")]]);
   linha([["Endereço",v("Endereço")]]);
   linha([["Condomínio/Bloco/Apto",v("Complemento")]]);
   linha([["CEP",v("CEP")],["Bairro",v("Bairro"),1.2],["Cidade",v("Cidade")]]);
-  linha([["Telefone/WhatsApp",v("Telefone")]]);
+  linha([["WhatsApp",v("Telefone")]]);
   barra("2. DADOS DOS PAIS OU RESPONSÁVEL DO CATEQUIZANDO, SE MENOR DE 18 ANOS");
   [["PAI","Pai","do pai"],["MÃE","Mãe","da mãe"]].forEach(([t,n,a])=>{sub(t);
-    linha([["Nome",v(n)]],22);linha([["Telefone/WhatsApp",v("Telefone "+a)]],22);linha([["E-mail Pessoal",v("E-mail "+a)]],22)});
+    linha([["Nome",v(n)]],22);linha([["WhatsApp",v("Telefone "+a)]],22);linha([["CPF",v("CPF "+a)]],22);linha([["E-mail Pessoal",v("E-mail "+a)]],22)});
   sub("RESPONSÁVEL");
   linha([["Nome",v("Responsável")]],22);
+  linha([["Grau de parentesco",v("Grau de parentesco")]],22);
   linha([["CPF",v("CPF do responsável")],["Data de Nascimento",v("Nascimento do responsável")]],22);
-  linha([["Telefone/WhatsApp",v("Telefone do responsável")]],22);
+  linha([["WhatsApp",v("Telefone do responsável")]],22);
   linha([["E-mail Pessoal",v("E-mail do responsável")]],22);
   barra("3. COMPLEMENTAÇÃO AOS DADOS PESSOAIS DOS PAIS");
   marcas("",["Solteiros","Casados só no civil","Casados no civil e religioso","União estável","Viúvo(a)"],v("Situação dos pais"));
@@ -256,7 +265,8 @@ const gerarPDF=()=>{
   marcas("Paróquia onde reside:",["SVP=São Vicente de Paulo","Outra"],v("Paróquia onde reside"));
   barra("6. DADOS PESSOAIS DO PADRINHO/MADRINHA");
   linha([["Nome",v("Padrinho ou madrinha")]],22);
-  linha([["Data de Nascimento",v("Nascimento do padrinho ou madrinha")],["Telefone/WhatsApp",v("Telefone do padrinho ou madrinha")]],22);
+  linha([["Data de Nascimento",v("Nascimento do padrinho ou madrinha")],["WhatsApp",v("Telefone do padrinho ou madrinha")]],22);
+  linha([["CPF",v("CPF do padrinho ou madrinha")]],22);
   linha([["E-mail Pessoal",v("E-mail do padrinho ou madrinha")]],22);
   marcas("É crismado(a):",["sim=Sim","não=Não"],v("Crisma do padrinho ou madrinha"));
   marcas("",["Solteiro(a)","Casado(a)","União estável","Viúvo(a)"],v("Situação do padrinho ou madrinha"));
@@ -264,7 +274,7 @@ const gerarPDF=()=>{
   barra("7. INFORMAÇÕES SOBRE OS SACRAMENTOS DO(A) JOVEM");
   marcas("É batizado(a):",["sim=Sim","não=Não"],v("Batismo"));
   linha([["Livro",v("Livro")],["Folha",v("Folha")],["Número",v("Número")],["Data do batismo",v("Data do batismo"),1.6]]);
-  linha([["Diocese/Paróquia onde se batizou",v("Local do batismo")]]);
+  linha([["Paróquia do Batismo",v("Local do batismo")]]);
   marcas("Fez 1ª Eucaristia:",["sim=Sim","não=Não"],v("Primeira Eucaristia"));
   marcas("",["Não recebeu nenhum sacramento=Não recebeu nenhum"],v("Sacramentos"));
   if(v("Observações")){y+=3;sub("Observações:");neg(0);d.splitTextToSize(v("Observações"),180).forEach(p=>{if(y>255){d.addPage();topo()}txt(p,14,y);y+=4.5})}
@@ -273,16 +283,9 @@ const gerarPDF=()=>{
   d.setFontSize(9);neg(1);txt("Data: "+new Date().toLocaleDateString("pt-BR"),196,y,{align:"right"});
   return d;
 };
-const nomePDF=()=>"ficha-crisma-"+f.elements["Nome"].value.trim().replace(/\s+/g,"-")+".pdf";
+const nomePDF=()=>f.elements["Nome"].value.trim().replace(/[\\/:*?"<>|]/g,"")+".pdf";
 const baixar=()=>gerarPDF().save(nomePDF());
 $("baixar").onclick=baixar;
-$("enviar").onclick=async()=>{
-  const arq=new File([gerarPDF().output("blob")],nomePDF(),{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[arq]})){
-    try{await navigator.share({files:[arq]});return}catch(e){if(e.name==="AbortError")return}
-  }
-  baixar(); $("status").textContent="O PDF foi baixado. Abra a conversa da coordenação e anexe o arquivo.";
-};
 </script>
 </body>
 </html>
