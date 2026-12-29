@@ -22,6 +22,7 @@ input[type=checkbox]{display:inline;width:auto;margin-right:.5rem}
 button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.05rem "Alegreya Sans",sans-serif;text-align:center;text-decoration:none;background:var(--red);color:#fff;border:0;border-radius:6px;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
+.ast{color:var(--red);font-weight:700}
 </style>
 </head>
 <body>
@@ -33,6 +34,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <p id="erro" role="alert" hidden><b>Senha incorreta. Peça a senha atual à coordenação.</b></p>
 </div>
 <form id="f" hidden>
+<p><span class="ast">*</span> Campos obrigatórios</p>
 <h2>Dados pessoais</h2>
 <label>Nome completo<input type="text" name="Nome" required></label>
 <label>Sexo<select name="Sexo" required><option value="">Escolha</option><option>Masculino</option><option>Feminino</option></select></label>
@@ -48,7 +50,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>CEP (somente números)<input type="text" name="CEP" inputmode="numeric" pattern="[0-9]{8}" title="8 números"></label>
 <label>Bairro<input type="text" name="Bairro" required></label>
 <label>Cidade/UF<input type="text" name="Cidade" value="Caucaia / CE"></label>
-<p>(Menores de 18 anos: informe pelo menos um e-mail, do pai, da mãe ou do responsável.)</p>
+<p>(Menores de 18 anos: informe pelo menos um e-mail, do pai, da mãe ou do responsável.) <span class="ast">*</span></p>
 <label><input type="checkbox" id="outroResp">O responsável não é o pai nem a mãe</label>
 <div id="resp" hidden>
 <h2>Responsável</h2>
@@ -73,8 +75,8 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Situação civil dos pais<select name="Situação dos pais" ><option value="">Escolha</option><option>Solteiros</option><option>Casados só no civil</option><option>Casados no civil e religioso</option><option>União estável</option><option>Viúvo(a)</option></select></label>
 <h2>Escolaridade e Igreja (dados do jovem)</h2>
 <label>Escolaridade<select name="Escolaridade" required><option value="">Escolha</option><option>Fundamental incompleto</option><option>Fundamental completo</option><option>Médio incompleto</option><option>Médio completo</option><option>Superior em andamento</option></select></label>
-<label>Comunidade a que está vinculado(a)<select name="Comunidade"><option value="">Escolha</option><option>Matriz São Vicente de Paulo</option><option>São Luís Orione</option><option>São Francisco de Assis</option><option>Imaculada Conceição</option></select></label>
-<label>Está engajado(a)? (O jovem participa de alguma pastoral?)<select name="Engajado" ><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
+<label>Comunidade a que está vinculado(a)<select name="Comunidade" required><option value="">Escolha</option><option>Matriz São Vicente de Paulo</option><option>São Luís Orione</option><option>São Francisco de Assis</option><option>Imaculada Conceição</option></select></label>
+<label>Está engajado(a)? (O jovem participa de alguma pastoral?)<select name="Engajado" required><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
 <label>Movimento, grupo ou pastoral<input type="text" name="Grupo ou pastoral" ></label>
 <label>Paróquia onde reside<select name="Paróquia onde reside" required><option value="">Escolha</option><option>São Vicente de Paulo</option><option>Outra</option></select></label>
 <h2>Padrinho ou madrinha</h2>
@@ -100,7 +102,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <div id="pix" role="status" hidden><p>Chave PIX: <strong style="user-select:all;font-size:1.2rem">semliq@gmail.com</strong></p><button type="button" id="copiarPix">Copiar chave PIX</button><p><b>Depois de pagar, envie o comprovante do PIX junto com a sua ficha na conversa da coordenação.</b></p></div>
 <label>Observações (opcional)<textarea name="Observações" rows="3"></textarea></label>
 <label><input type="checkbox" required>Autorizo o uso destes dados pela paróquia somente para a catequese. Se eu for menor, meu responsável está de acordo.</label>
-<p>Assine com o dedo no quadro abaixo</p>
+<p>Assine com o dedo no quadro abaixo <span class="ast">*</span></p>
 <canvas id="ass" width="600" height="220" aria-label="Quadro de assinatura" style="display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:none"></canvas>
 <button type="button" id="limpar">Limpar assinatura</button>
 <p id="avisoAss" role="alert" hidden><b>Falta a sua assinatura.</b></p>
@@ -207,6 +209,15 @@ $("copiarPix").onclick=async e=>{
   if(!ok){try{await navigator.clipboard.writeText(chave);ok=true}catch{}}
   botao.textContent=ok?"Chave copiada ✓":"Não foi possível copiar. Segure sobre a chave para copiar";
 };
+// asterisco nos campos obrigatórios, atualizado conforme as respostas
+const campos=[...f.querySelectorAll("input,select,textarea")].map(c=>{
+  const a=document.createElement("span");a.textContent=" *";a.className="ast";
+  if(c.type==="checkbox")c.closest("label").append(a);else c.before(a);
+  return[c,a];
+});
+const marcar=()=>campos.forEach(([c,a])=>a.hidden=!c.required);
+marcar();
+["input","change"].forEach(ev=>f.addEventListener(ev,()=>setTimeout(marcar)));
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
