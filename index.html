@@ -41,15 +41,16 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Estado civil<select name="Estado civil" required><option value="">Escolha</option><option>Solteiro(a)</option><option>Casado(a) só no civil</option><option>Casado(a) no civil e religioso</option><option>União estável</option><option>Separado(a) ou divorciado(a)</option><option>Viúvo(a)</option></select></label>
 <label>Data de nascimento (somente nascidos até 28/02/2013)<input type="date" name="Nascimento" id="nasc" required></label>
 <label>CPF (somente números)<input type="text" name="CPF" inputmode="numeric" pattern="[0-9]{11}" title="11 números" required></label>
+<label>WhatsApp (número de telefone do jovem, não dos pais)<input type="tel" name="Telefone" required></label>
+<label>E-mail (obrigatório a partir de 18 anos)<input type="email" name="E-mail" ></label>
+<label>CEP (somente números)<input type="text" name="CEP" inputmode="numeric" pattern="[0-9]{8}" title="8 números"></label>
+<p id="statusCep" role="status"></p>
+<label>Endereço<input type="text" name="Endereço" required></label>
+<label>Número da casa<input type="text" name="Número da casa" placeholder="Ex.: 120 ou S/N" maxlength="10" required></label>
+<label>Condomínio, bloco e apto<input type="text" name="Complemento" ></label>
+<label>Bairro<input type="text" name="Bairro" required></label>
 <label>Cidade<input type="text" name="Cidade de nascimento" autocapitalize="words"></label>
 <label>UF<input type="text" name="UF" maxlength="2" pattern="[A-Z]{2}" title="Duas letras, como CE" autocapitalize="characters"></label>
-<label>E-mail (obrigatório a partir de 18 anos)<input type="email" name="E-mail" ></label>
-<label>WhatsApp (número de telefone do jovem, não dos pais)<input type="tel" name="Telefone" required></label>
-<label>Endereço<input type="text" name="Endereço" required></label>
-<label>Condomínio, bloco e apto<input type="text" name="Complemento" ></label>
-<label>CEP (somente números)<input type="text" name="CEP" inputmode="numeric" pattern="[0-9]{8}" title="8 números"></label>
-<label>Bairro<input type="text" name="Bairro" required></label>
-<label>Cidade/UF<input type="text" name="Cidade" value="Caucaia / CE"></label>
 <p>(Menores de 18 anos: informe pelo menos um e-mail, do pai, da mãe ou do responsável.) <span class="ast">*</span></p>
 <label><input type="checkbox" id="outroResp">O responsável não é o pai nem a mãe</label>
 <div id="resp" hidden>
@@ -75,7 +76,8 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <label>Situação civil dos pais<select name="Situação dos pais" ><option value="">Escolha</option><option>Solteiros</option><option>Casados só no civil</option><option>Casados no civil e religioso</option><option>União estável</option><option>Viúvo(a)</option></select></label>
 <h2>Escolaridade e Igreja (dados do jovem)</h2>
 <label>Escolaridade<select name="Escolaridade" required><option value="">Escolha</option><option>Fundamental incompleto</option><option>Fundamental completo</option><option>Médio incompleto</option><option>Médio completo</option><option>Superior em andamento</option></select></label>
-<label>Comunidade a que está vinculado(a)<select name="Comunidade" required><option value="">Escolha</option><option>Matriz São Vicente de Paulo</option><option>São Luís Orione</option><option>São Francisco de Assis</option><option>Imaculada Conceição</option></select></label>
+<label>Comunidade a que está vinculado(a)<select name="Comunidade" required><option value="">Escolha</option><option>Matriz São Vicente de Paulo</option><option>São Luís Orione</option><option>São Francisco de Assis</option><option>Imaculada Conceição</option><option>Outra</option></select></label>
+<div id="outraPar" hidden><label>Paróquia onde reside (nome)<input type="text" name="Nome da paróquia"></label></div>
 <label>Está engajado(a)? (O jovem participa de alguma pastoral?)<select name="Engajado" required><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
 <label>Movimento, grupo ou pastoral<input type="text" name="Grupo ou pastoral" ></label>
 <label>Paróquia onde reside<select name="Paróquia onde reside" required><option value="">Escolha</option><option>São Vicente de Paulo</option><option>Outra</option></select></label>
@@ -107,6 +109,8 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <button type="button" id="limpar">Limpar assinatura</button>
 <p id="avisoAss" role="alert" hidden><b>Falta a sua assinatura.</b></p>
 <button>Revisar inscrição</button>
+<p>O preenchimento fica salvo neste aparelho por 24 horas.</p>
+<button type="button" id="apagar">Apagar dados preenchidos</button>
 </form>
 <section id="out" hidden>
 <h2>Falta enviar</h2>
@@ -116,6 +120,7 @@ button,a.btn{display:block;width:100%;margin-top:1rem;padding:.85rem;font:700 1.
 <p>Para enviar, toque em ‘Baixar PDF’, depois em ‘Abrir conversa da coordenação’ para anexar o arquivo na conversa.</p>
 <p id="lembrete" hidden><b>Anexe também o comprovante do PIX.</b></p>
 <button type="button" id="baixar">Baixar PDF</button>
+<p id="erroPdf" role="alert" class="ast"></p>
 <a class="btn" id="zap" target="_blank" rel="noopener">Abrir conversa da coordenação para anexar</a>
 <button type="button" id="back">Corrigir dados</button>
 </section>
@@ -218,6 +223,115 @@ const campos=[...f.querySelectorAll("input,select,textarea")].map(c=>{
 const marcar=()=>campos.forEach(([c,a])=>a.hidden=!c.required);
 marcar();
 ["input","change"].forEach(ev=>f.addEventListener(ev,()=>setTimeout(marcar)));
+// validações: CPF, WhatsApp, idade do responsável, nomes dos pais
+const aviso=(c,m)=>{
+  c.setCustomValidity(m);
+  let p=c.parentNode.querySelector(".msg");
+  if(!p){p=document.createElement("span");p.className="msg ast";p.setAttribute("role","alert");c.after(p)}
+  p.textContent=m;
+};
+const cpfOk=v=>{
+  if(!/^\d{11}$/.test(v)||/^(\d)\1{10}$/.test(v))return false;
+  return[9,10].every(n=>{let s=0;for(let i=0;i<n;i++)s+=v[i]*(n+1-i);return s*10%11%10==v[n]});
+};
+const CPFS=["CPF","CPF do responsável","CPF do pai","CPF da mãe","CPF do padrinho ou madrinha"].map(n=>f.elements[n]);
+const ZAPS=["Telefone","Telefone do responsável","Telefone do pai","Telefone da mãe","Telefone do padrinho ou madrinha"].map(n=>f.elements[n]);
+const zap=v=>{
+  const d=v.replace(/\D/g,"").slice(0,11);
+  if(!d)return"";
+  if(d.length<=2)return"("+d;
+  const r=d.slice(2);
+  return"("+d.slice(0,2)+") "+(r.length>4?r.slice(0,-4)+"-"+r.slice(-4):r);
+};
+limpar("CPF do responsável",v=>v.replace(/\D/g,"").slice(0,11));
+ZAPS.forEach(c=>{c.placeholder="(85) 99999-9999";c.inputMode="numeric";limpar(c.name,zap)});
+const h18=new Date();h18.setFullYear(h18.getFullYear()-18);
+const MAXRESP=h18.getFullYear()+"-"+String(h18.getMonth()+1).padStart(2,"0")+"-"+String(h18.getDate()).padStart(2,"0");
+const nascResp=f.elements["Nascimento do responsável"];nascResp.max=MAXRESP;
+const nomePai=f.querySelector('input[type=text][name="Pai"]');
+const validar=()=>{
+  CPFS.forEach(c=>aviso(c,c.value&&!cpfOk(c.value)?"CPF inválido. Confira os números.":""));
+  ZAPS.forEach(c=>aviso(c,c.value&&c.value.replace(/\D/g,"").length<10?"Informe o DDD e o número completo.":""));
+  aviso(nascResp,nascResp.value>MAXRESP?"O responsável precisa ter 18 anos ou mais.":"");
+  const menor=!!$("nasc").value&&!f.elements["E-mail"].required;
+  f.elements["Mãe"].required=menor;
+  nomePai.required=menor&&!$("semPai").checked;
+};
+// comunidade "Outra"
+const com=f.elements["Comunidade"], par=f.elements["Paróquia onde reside"], outra=f.elements["Nome da paróquia"];
+com.addEventListener("change",()=>{
+  const sim=com.value==="Outra";
+  $("outraPar").hidden=!sim;outra.required=sim;
+  if(sim)par.value="Outra";
+  else{outra.value="";if(par.options[1].disabled)par.value=""}
+  par.options[1].disabled=sim;
+});
+limpar("Nome da paróquia",v=>v.charAt(0).toUpperCase()+v.slice(1));
+// sem batismo, os dados do batismo ficam bloqueados
+const semBatismo=()=>{
+  const nao=f.elements["Batismo"].value==="Não";
+  ["Livro","Folha","Número","Data do batismo","Local do batismo"].forEach(n=>{const c=f.elements[n];c.disabled=nao;if(nao)c.value=""});
+};
+["input","change"].forEach(ev=>f.addEventListener(ev,()=>{semBatismo();validar()}));
+// rascunho guardado no aparelho por 24 horas
+const CHAVE="crisma-rascunho-v1";
+const itens=[...f.querySelectorAll("input,select,textarea")];
+let restaurando=false;
+const guardar=()=>{
+  if(restaurando)return;
+  try{localStorage.setItem(CHAVE,JSON.stringify({t:Date.now(),v:itens.map(c=>c.type==="checkbox"?c.checked:c.value),a:assinou?tela.toDataURL():""}))}catch{}
+};
+try{
+  const r=JSON.parse(localStorage.getItem(CHAVE));
+  if(r&&Date.now()-r.t<864e5&&r.v.length===itens.length){
+    restaurando=true;
+    itens.forEach((c,i)=>{if(c.type==="checkbox")c.checked=r.v[i];else c.value=r.v[i]});
+    itens.forEach(c=>["input","change"].forEach(ev=>c.dispatchEvent(new Event(ev,{bubbles:true}))));
+    if(r.a){const im=new Image();im.onload=()=>{ctx.drawImage(im,0,0);assinou=true};im.src=r.a}
+  }else localStorage.removeItem(CHAVE);
+}catch{}
+restaurando=false;
+["input","change"].forEach(ev=>f.addEventListener(ev,guardar));
+tela.addEventListener("pointerup",guardar);
+$("limpar").addEventListener("click",guardar);
+$("apagar").onclick=e=>{
+  if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent="Toque de novo para apagar tudo";return}
+  restaurando=true;
+  try{localStorage.removeItem(CHAVE)}catch{}
+  location.reload();
+};
+// endereço preenchido pelo CEP: tenta três serviços e usa o primeiro que responder
+const comPrazo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(n,8000))]);
+const baixarJSON=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const viaScript=cep=>new Promise((ok,erro)=>{
+  const nome="cep_"+cep+"_"+Date.now(), s=document.createElement("script");
+  const fim=()=>{delete window[nome];s.remove()};
+  window[nome]=d=>{fim();d.erro?erro():ok(d)};
+  s.onerror=()=>{fim();erro()};
+  s.src="https://viacep.com.br/ws/"+cep+"/json/?callback="+nome;
+  document.head.appendChild(s);
+});
+const padrao=(rua,bairro,cidade)=>{if(!cidade)throw 0;return{rua:rua||"",bairro:bairro||""}};
+const buscarCEP=cep=>Promise.any([
+  viaScript(cep).then(d=>padrao(d.logradouro,d.bairro,d.localidade)),
+  baixarJSON("https://brasilapi.com.br/api/cep/v1/"+cep).then(d=>padrao(d.street,d.neighborhood,d.city)),
+  baixarJSON("https://opencep.com/v1/"+cep).then(d=>padrao(d.logradouro,d.bairro,d.localidade))
+].map(comPrazo));
+f.elements["CEP"].addEventListener("input",async e=>{
+  const cep=e.target.value, st=$("statusCep");
+  if(restaurando)return;
+  st.textContent="";
+  if(cep.length!==8)return;
+  st.textContent="Buscando o endereço...";
+  try{
+    const r=await buscarCEP(cep);
+    if(f.elements["CEP"].value!==cep)return;
+    f.elements["Endereço"].value=r.rua;
+    f.elements["Bairro"].value=r.bairro;
+    st.textContent=r.rua?"Confira o endereço e informe o número da casa.":"Este CEP não tem nome de rua. Preencha o endereço.";
+    f.elements["CEP"].dispatchEvent(new Event("change",{bubbles:true}));
+  }catch{if(f.elements["CEP"].value===cep)st.textContent="Não encontramos esse CEP agora. Preencha o endereço."}
+});
 f.onsubmit=e=>{
   e.preventDefault();
   if(!assinou){$("avisoAss").hidden=false;return}
@@ -269,9 +383,9 @@ const gerarPDF=()=>{
   linha([["Data de nascimento",v("Nascimento"),1.1],["Cidade",v("Cidade de nascimento"),1.3],["UF",v("UF"),.4]]);
   linha([["CPF",v("CPF")]]);
   linha([["E-mail Pessoal",v("E-mail")]]);
-  linha([["Endereço",v("Endereço")]]);
+  linha([["Endereço",v("Endereço"),3],["Número",v("Número da casa"),.8]]);
   linha([["Condomínio/Bloco/Apto",v("Complemento")]]);
-  linha([["CEP",v("CEP")],["Bairro",v("Bairro"),1.2],["Cidade",v("Cidade")]]);
+  linha([["CEP",v("CEP")],["Bairro",v("Bairro"),1.2]]);
   linha([["WhatsApp",v("Telefone")]]);
   barra("2. DADOS DOS PAIS OU RESPONSÁVEL DO CATEQUIZANDO, SE MENOR DE 18 ANOS");
   [["PAI","Pai","do pai"],["MÃE","Mãe","da mãe"]].forEach(([t,n,a])=>{sub(t);
@@ -291,6 +405,7 @@ const gerarPDF=()=>{
   marcas("Está engajado(a):",["sim=Sim","não=Não"],v("Engajado"));
   linha([["Movimento/Grupo ou Pastoral",v("Grupo ou pastoral")]]);
   marcas("Paróquia onde reside:",["SVP=São Vicente de Paulo","Outra"],v("Paróquia onde reside"));
+  if(v("Nome da paróquia"))linha([["Nome da paróquia",v("Nome da paróquia")]]);
   barra("6. DADOS PESSOAIS DO PADRINHO/MADRINHA");
   linha([["Nome",v("Padrinho ou madrinha")]],22);
   linha([["Data de Nascimento",v("Nascimento do padrinho ou madrinha")],["WhatsApp",v("Telefone do padrinho ou madrinha")]],22);
@@ -313,7 +428,13 @@ const gerarPDF=()=>{
   return d;
 };
 const nomePDF=()=>f.elements["Nome"].value.trim().replace(/[\\/:*?"<>|]/g,"")+".pdf";
-const baixar=()=>gerarPDF().save(nomePDF());
+const baixar=async()=>{
+  $("erroPdf").textContent="";
+  try{
+    if(!window.jspdf)await new Promise((ok,erro)=>{const c=document.createElement("script");c.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";c.onload=ok;c.onerror=()=>{c.remove();erro()};document.head.appendChild(c)});
+    gerarPDF().save(nomePDF());
+  }catch{$("erroPdf").textContent="Não foi possível gerar o PDF. Verifique a internet e toque em ‘Baixar PDF’ novamente."}
+};
 $("baixar").onclick=baixar;
 </script>
 </body>
