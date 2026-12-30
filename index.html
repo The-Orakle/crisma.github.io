@@ -353,9 +353,10 @@ const FONTE="AAEAAAASAQAABAAgRFNJRwAAAAIAAMhAAAAACEdERUYCCAKMAADFaAAAAC5HUE9TkJ+
 const gerarPDF=()=>{
   const d=new jspdf.jsPDF(), fd=new FormData(f); let y;
   d.addFileToVFS("resposta.ttf",FONTE);d.addFont("resposta.ttf","resposta","normal");
-  const resp=()=>d.setFont("resposta","normal"); // fonte só das respostas
+  const resp=(s=14)=>{d.setFont("resposta","normal");d.setFontSize(s);d.setTextColor(0,45,170)}; // caneta azul
+  const cabe=h=>{if(y+h>281){d.addPage();topo()}};
   const v=n=>{const x=fd.get(n)||"";return /^\d{4}-\d\d-\d\d$/.test(x)?x.split("-").reverse().join("/"):x};
-  const neg=b=>d.setFont("helvetica",b?"bold":"normal");
+  const neg=b=>{d.setFont("helvetica",b?"bold":"normal");d.setTextColor(0)};
   const txt=(t,x,yy,o)=>d.text(t,x,yy,o);
   const topo=()=>{
     d.addImage(LOGO1,"PNG",14,6,16,23);d.addImage(LOGO2,"PNG",174,6,23,23);
@@ -364,40 +365,38 @@ const gerarPDF=()=>{
     d.setFontSize(8);neg(0);txt("Rua 8 C, S/N – Tabapuá – Caucaia/CE, CEP: 61.635-250",14,290);
     y=33;
   };
-  const barra=t=>{y+=1;d.setFillColor(217);d.rect(12,y-4,186,5.8,"F");d.setFontSize(10);neg(1);txt(t,14,y);y+=6.2};
+  const barra=t=>{cabe(20);y+=1;d.setFillColor(217);d.rect(12,y-4,186,5.8,"F");d.setFontSize(10);neg(1);txt(t,14,y);y+=6.2};
   const linha=(campos,x=14)=>{
-    d.setFontSize(9);
+    cabe(5.8);
     const w=(196-x)/campos.reduce((a,c)=>a+(c[2]||1),0);
     campos.forEach(([r,val,p=1])=>{
-      neg(1);txt(r+":",x,y);const ini=x+d.getTextWidth(r+": "),fim=x+w*p-2;
-      resp();val=String(val);let s=9;while(s>5&&d.getTextWidth(val)>fim-ini){s-=.5;d.setFontSize(s)}
-      txt(val,ini+1,y-.4,{maxWidth:fim-ini});d.setFontSize(9);d.line(ini,y+.6,fim,y+.6);x+=w*p;
+      d.setFontSize(9);neg(1);txt(r+":",x,y);const ini=x+d.getTextWidth(r+": "),fim=x+w*p-2;
+      val=String(val);let t=14;resp(t);while(t>7&&d.getTextWidth(val)>fim-ini){t-=.5;d.setFontSize(t)}
+      txt(val,ini+1,y-.4);d.line(ini,y+.6,fim,y+.6);x+=w*p;
     });
-    y+=4.8;
+    y+=5.8;
   };
   const marcas=(r,ops,val,x=14)=>{
-    d.setFontSize(8.5);neg(1);if(r){txt(r,x,y);x+=d.getTextWidth(r)+3}neg(0);
-    ops.forEach(o=>{const [rot,valor=rot]=o.split("=");const marcado=val===valor, t="(     ) "+rot;
-      if(x+d.getTextWidth(t)>196){y+=4.5;x=14}txt(t,x,y);
-      if(marcado){const meio=x+d.getTextWidth("(     )")/2;resp();txt("X",meio,y,{align:"center"});neg(0)}
+    cabe(5.8);d.setFontSize(8.5);neg(1);if(r){txt(r,x,y);x+=d.getTextWidth(r)+3}neg(0);
+    ops.forEach(o=>{const [rot,valor=rot]=o.split("=");d.setFontSize(8.5);const marcado=val===valor, t="(     ) "+rot;
+      if(x+d.getTextWidth(t)>196){y+=5.8;x=14}txt(t,x,y);
+      if(marcado){const meio=x+d.getTextWidth("(     )")/2;resp();txt("x",meio,y,{align:"center"});neg(0)}
       x+=d.getTextWidth(t)+5});
-    y+=4.8;
+    y+=5.8;
   };
-  const sub=t=>{d.setFontSize(9);neg(1);txt(t,14,y);y+=4.6};
+  const sub=t=>{cabe(12);d.setFontSize(9);neg(1);txt(t,14,y);y+=4.6};
   topo();
   d.setFillColor(217);d.rect(12,y-4,186,9.5,"F");d.setFontSize(10);neg(1);
   txt("INSCRIÇÃO PARA A CATEQUESE DE JOVENS – 2027",105,y+1,{align:"center"});y+=11;
   barra("1. DADOS PESSOAIS DO CATEQUIZANDO");
   linha([["Nome",v("Nome")]]);
-  marcas("Sexo:",["masculino=Masculino","feminino=Feminino"],v("Sexo"));
-  linha([["Estado Civil",v("Estado civil")]]);
-  linha([["Data de nascimento",v("Nascimento"),1.1]]);
-  linha([["CPF",v("CPF")]]);
   linha([["E-mail Pessoal",v("E-mail")]]);
+  const yl=y;marcas("Sexo:",["masculino=Masculino","feminino=Feminino"],v("Sexo"));
+  y=yl;linha([["Estado Civil",v("Estado civil")]],88);
+  linha([["Data de nascimento",v("Nascimento")],["CPF",v("CPF")]]);
   linha([["Endereço",v("Endereço"),3],["Número",v("Número da casa"),.8]]);
   linha([["Condomínio/Bloco/Apto",v("Complemento")]]);
-  linha([["CEP",v("CEP")],["Bairro",v("Bairro"),1.2]]);
-  linha([["Cidade",v("Cidade"),3],["UF",v("UF"),.6]]);
+  linha([["CEP",v("CEP"),.9],["Bairro",v("Bairro"),1.2],["Cidade",v("Cidade"),1.3],["UF",v("UF"),.4]]);
   linha([["WhatsApp",v("Telefone")]]);
   barra("2. DADOS DOS PAIS OU RESPONSÁVEL DO CATEQUIZANDO, SE MENOR DE 18 ANOS");
   [["PAI","Pai","do pai"],["MÃE","Mãe","da mãe"]].forEach(([t,n,a])=>{sub(t);
@@ -425,16 +424,15 @@ const gerarPDF=()=>{
   linha([["E-mail Pessoal",v("E-mail do padrinho ou madrinha")]],22);
   marcas("É crismado(a):",["sim=Sim","não=Não"],v("Crisma do padrinho ou madrinha"));
   marcas("",["Solteiro(a)","Casado(a)","União estável","Viúvo(a)"],v("Situação do padrinho ou madrinha"));
-  d.addPage();topo();y=36;
   barra("7. INFORMAÇÕES SOBRE OS SACRAMENTOS DO(A) JOVEM");
+  marcas("",["Não recebeu nenhum sacramento=Não recebeu nenhum"],v("Sacramentos"));
   marcas("É batizado(a):",["sim=Sim","não=Não"],v("Batismo"));
   linha([["Livro",v("Livro")],["Folha",v("Folha")],["Número",v("Número")],["Data do batismo",v("Data do batismo"),1.6]]);
   linha([["Paróquia do Batismo",v("Local do batismo")]]);
   marcas("Fez 1ª Eucaristia:",["sim=Sim","não=Não"],v("Primeira Eucaristia"));
-  marcas("",["Não recebeu nenhum sacramento=Não recebeu nenhum"],v("Sacramentos"));
   if(v("Paróquia da Primeira Eucaristia"))linha([["Paróquia da 1ª Eucaristia",v("Paróquia da Primeira Eucaristia")]]);
-  y+=2;marcas("Taxa de inscrição – R$ 20,00:",["Dinheiro","PIX"],v("Pagamento"));
-  if(v("Observações")){y+=3;sub("Observações:");resp();d.splitTextToSize(v("Observações"),180).forEach(p=>{if(y>255){d.addPage();topo()}resp();txt(p,14,y);y+=4.5})}
+  y+=2;marcas("Taxa de inscrição:",["Dinheiro","PIX"],v("Pagamento"));
+  if(v("Observações")){y+=3;sub("Observações:");resp();d.splitTextToSize(v("Observações"),180).forEach(p=>{cabe(6);resp();txt(p,14,y);y+=6})}
   if(y>230){d.addPage();topo()}
   y+=8;d.addImage($("assImg").src,"PNG",60,y,90,33);y+=40;
   d.setFontSize(9);const hoje=new Date().toLocaleDateString("pt-BR");
