@@ -412,11 +412,11 @@ const gerarPDF=()=>{
   barra("4. ESCOLARIDADE DO CATEQUIZANDO");
   marcas("",["Ensino Fundamental Incompleto=Fundamental incompleto","Ensino Fundamental Completo=Fundamental completo","Ensino Médio Incompleto=Médio incompleto","Ensino Médio Completo=Médio completo","Ensino Superior em andamento=Superior em andamento"],v("Escolaridade"));
   barra("5. VÍNCULOS COM A IGREJA");
-  linha([["Comunidade a qual está vinculado(a)",v("Comunidade")]]);
+  linha([["Comunidade a qual está vinculado(a)",v("Comunidade")==="Outra"?v("Nome da paróquia"):v("Comunidade")]]);
   marcas("Está engajado(a):",["sim=Sim","não=Não"],v("Engajado"));
   linha([["Movimento/Grupo ou Pastoral",v("Grupo ou pastoral")]]);
   marcas("Paróquia onde reside:",["SVP=São Vicente de Paulo","Outra"],v("Paróquia onde reside"));
-  if(v("Nome da paróquia"))linha([["Nome da paróquia",v("Nome da paróquia")]]);
+  d.addPage();topo(); // item 6 começa na segunda folha
   barra("6. DADOS PESSOAIS DO PADRINHO/MADRINHA");
   linha([["Nome",v("Padrinho ou madrinha")]],22);
   linha([["Data de Nascimento",v("Nascimento do padrinho ou madrinha")],["WhatsApp",v("Telefone do padrinho ou madrinha")]],22);
@@ -425,7 +425,6 @@ const gerarPDF=()=>{
   marcas("É crismado(a):",["sim=Sim","não=Não"],v("Crisma do padrinho ou madrinha"));
   marcas("",["Solteiro(a)","Casado(a)","União estável","Viúvo(a)"],v("Situação do padrinho ou madrinha"));
   barra("7. INFORMAÇÕES SOBRE OS SACRAMENTOS DO(A) JOVEM");
-  marcas("",["Não recebeu nenhum sacramento=Não recebeu nenhum"],v("Sacramentos"));
   marcas("É batizado(a):",["sim=Sim","não=Não"],v("Batismo"));
   linha([["Livro",v("Livro")],["Folha",v("Folha")],["Número",v("Número")],["Data do batismo",v("Data do batismo"),1.6]]);
   linha([["Paróquia do Batismo",v("Local do batismo")]]);
