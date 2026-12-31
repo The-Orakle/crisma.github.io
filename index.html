@@ -276,6 +276,10 @@ limpar("Nome da paróquia",v=>v.charAt(0).toUpperCase()+v.slice(1));
 const semBatismo=()=>{
   const nao=f.elements["Batismo"].value==="Não";
   ["Livro","Folha","Número","Data do batismo","Local do batismo"].forEach(n=>{const c=f.elements[n];c.disabled=nao;if(nao)c.value="";c.closest("label").hidden=nao});
+  // quem não é batizado não pode marcar Sim na Primeira Eucaristia
+  const eu=f.elements["Primeira Eucaristia"];
+  [...eu.options].find(o=>o.text==="Sim").disabled=nao;
+  if(nao&&eu.value==="Sim")eu.value="Não";
   const sim=f.elements["Primeira Eucaristia"].value==="Sim", pe=f.elements["Paróquia da Primeira Eucaristia"];
   pe.closest("label").hidden=!sim;pe.required=sim;if(!sim)pe.value="";
 };
